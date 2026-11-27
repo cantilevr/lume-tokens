@@ -48,6 +48,10 @@ shadcn's neutral theme, light only, in hex.
 | `font.sans` | `--font-sans` | `"Geist Variable", ui-sans-serif, system-ui, sans-serif` |
 
 - `size.control` is every control's least height: 36px with a mouse, 44px on touch.
+- The TypeScript module exports `color`, `radius`, `size` and `font`, each token under its name in
+  camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`, `radius.base`, `font.sans`.
+  `size.control` is `36px` and `size.controlTouch` is `44px`. Values are strings: hex colours, px
+  sizes, the font stack as written above.
 - Geist is loaded by each app; an email shows the system font, since email clients don't load it.
 - Dark mode isn't defined; branding will set it.
 
