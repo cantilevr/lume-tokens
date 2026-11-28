@@ -1,0 +1,238 @@
+{
+  "color": {
+    "background": {
+      "$value": "#ffffff",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--background"
+        }
+      }
+    },
+    "foreground": {
+      "$value": "#0a0a0a",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--foreground"
+        }
+      }
+    },
+    "card": {
+      "$value": "#ffffff",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--card"
+        }
+      }
+    },
+    "popover": {
+      "$value": "#ffffff",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--popover"
+        }
+      }
+    },
+    "card-foreground": {
+      "$value": "#0a0a0a",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--card-foreground"
+        }
+      }
+    },
+    "popover-foreground": {
+      "$value": "#0a0a0a",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--popover-foreground"
+        }
+      }
+    },
+    "primary": {
+      "$value": "#171717",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--primary"
+        }
+      }
+    },
+    "primary-foreground": {
+      "$value": "#fafafa",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--primary-foreground"
+        }
+      }
+    },
+    "secondary": {
+      "$value": "#f5f5f5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--secondary"
+        }
+      }
+    },
+    "muted": {
+      "$value": "#f5f5f5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--muted"
+        }
+      }
+    },
+    "accent": {
+      "$value": "#f5f5f5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--accent"
+        }
+      }
+    },
+    "secondary-foreground": {
+      "$value": "#171717",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--secondary-foreground"
+        }
+      }
+    },
+    "accent-foreground": {
+      "$value": "#171717",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--accent-foreground"
+        }
+      }
+    },
+    "muted-foreground": {
+      "$value": "#737373",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--muted-foreground"
+        }
+      }
+    },
+    "destructive": {
+      "$value": "#e7000b",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--destructive"
+        }
+      }
+    },
+    "border": {
+      "$value": "#e5e5e5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--border"
+        }
+      }
+    },
+    "input": {
+      "$value": "#e5e5e5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--input"
+        }
+      }
+    },
+    "ring": {
+      "$value": "#a1a1a1",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--ring"
+        }
+      }
+    },
+    "sidebar": {
+      "$value": "#fafafa",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar"
+        }
+      }
+    },
+    "sidebar-foreground": {
+      "$value": "#0a0a0a",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-foreground"
+        }
+      }
+    },
+    "sidebar-primary": {
+      "$value": "#171717",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-primary"
+        }
+      }
+    },
+    "sidebar-primary-foreground": {
+      "$value": "#fafafa",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-primary-foreground"
+        }
+      }
+    },
+    "sidebar-accent": {
+      "$value": "#f5f5f5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-accent"
+        }
+      }
+    },
+    "sidebar-accent-foreground": {
+      "$value": "#171717",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-accent-foreground"
+        }
+      }
+    },
+    "sidebar-border": {
+      "$value": "#e5e5e5",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-border"
+        }
+      }
+    },
+    "sidebar-ring": {
+      "$value": "#a1a1a1",
+      "$type": "color",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--sidebar-ring"
+        }
+      }
+    }
+  }
+}

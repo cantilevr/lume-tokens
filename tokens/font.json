@@ -1,0 +1,13 @@
+{
+  "font": {
+    "sans": {
+      "$value": "\"Geist Variable\", ui-sans-serif, system-ui, sans-serif",
+      "$type": "fontFamily",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--font-sans"
+        }
+      }
+    }
+  }
+}

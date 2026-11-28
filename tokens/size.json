@@ -1,0 +1,23 @@
+{
+  "size": {
+    "control": {
+      "$value": "36px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--control-height"
+        }
+      }
+    },
+    "control-touch": {
+      "$value": "44px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--control-height",
+          "selector": "[data-pointer=\"touch\"]"
+        }
+      }
+    }
+  }
+}

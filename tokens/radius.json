@@ -1,0 +1,13 @@
+{
+  "radius": {
+    "base": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--radius"
+        }
+      }
+    }
+  }
+}
