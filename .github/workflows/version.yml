@@ -2,6 +2,9 @@ name: version
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
+concurrency:
+  group: version-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 permissions:
   contents: read
   pull-requests: write
@@ -14,10 +17,11 @@ jobs:
         name: Next version
         env:
           GH_TOKEN: ${{ github.token }}
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR: ${{ github.event.pull_request.number }}
         run: |
+          labels=$(gh pr view "$PR" --json labels -q '[.labels[].name] | join(",")')
           tag=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
-          scripts/version.sh "$LABELS" "$tag" >> "$GITHUB_OUTPUT"
+          scripts/version.sh "$labels" "$tag" >> "$GITHUB_OUTPUT"
       - name: Comment
         if: github.base_ref != 'main'
         env:
