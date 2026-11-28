@@ -1,0 +1,3 @@
+allowBuilds:
+  "@bundled-es-modules/glob": false
+  style-dictionary: false
