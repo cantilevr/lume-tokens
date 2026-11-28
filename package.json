@@ -21,10 +21,21 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "node build.ts"
+    "build": "node build.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "node --test"
   },
   "devDependencies": {
-    "style-dictionary": "4.4.0"
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.15.0",
+    "prettier": "3.10.1",
+    "style-dictionary": "4.4.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
   },
   "packageManager": "pnpm@12.23.0",
   "engines": {

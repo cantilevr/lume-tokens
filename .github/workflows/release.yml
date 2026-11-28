@@ -1,0 +1,57 @@
+name: release
+on:
+  pull_request:
+    types: [closed]
+concurrency:
+  group: release
+  cancel-in-progress: false
+permissions:
+  contents: write
+  packages: write
+jobs:
+  release:
+    if: github.event.pull_request.merged && github.base_ref != 'main'
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ github.event.pull_request.merge_commit_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - id: next
+        name: Next version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          tag=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          scripts/version.sh "$LABELS" "$tag" >> "$GITHUB_OUTPUT"
+      - if: steps.next.outputs.version != ''
+        uses: pnpm/action-setup@v6
+      - if: steps.next.outputs.version != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@cantilevr"
+      - name: Publish
+        if: steps.next.outputs.version != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          npm pkg set version="$VERSION"
+          pnpm publish --no-git-checks
+      - name: Release
+        if: steps.next.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.next.outputs.version }}
+          BUMP: ${{ steps.next.outputs.bump }}
+          PR: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          gh release create "v$VERSION" --target "$SHA" --title "v$VERSION" --notes "#$PR $TITLE ($BUMP)"
