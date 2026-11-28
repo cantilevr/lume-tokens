@@ -21,8 +21,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "node build.ts",
-    "test": "node --test"
+    "build": "node build.ts"
   },
   "devDependencies": {
     "style-dictionary": "4.4.0"

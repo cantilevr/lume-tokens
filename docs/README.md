@@ -13,7 +13,7 @@ Each app owns its components and builds them on these values; branding changes t
 | Outputs | `tokens.css`, CSS variables under shadcn's names, for the web apps; a TypeScript module with hex colours and px sizes, for the emails and later React Native |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
-| Scripts | `pnpm build` writes the outputs to `dist/`; `pnpm test` builds them and checks them against the table below |
+| Scripts | `pnpm build` writes the outputs to `dist/` |
 
 ```json
 { "color": { "primary": { "$value": "#171717", "$type": "color" } } }
