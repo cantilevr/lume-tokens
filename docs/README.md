@@ -13,7 +13,7 @@ Each app owns its components and builds them on these values; branding changes t
 | Outputs | `tokens.css`, CSS variables under shadcn's names, for the web apps; a TypeScript module with hex colours and px sizes, for the emails and later React Native |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
-| Scripts | `pnpm build` writes the outputs to `dist/`; `format`, `format:check`, `lint`, `typecheck` and `test` check the repo |
+| Scripts | `pnpm build` writes the outputs to `dist/`; `format`, `format:check`, `lint` and `typecheck` check the repo |
 | Checks | Prettier's defaults with a 100-character line; ESLint with typescript-eslint; `tsc` |
 
 ```json
@@ -75,7 +75,7 @@ or renamed is `major`; one added, or a value changed on purpose, is `minor`; a w
 
 | Workflow | Runs on | Does |
 |---|---|---|
-| `check.yml` | Every pull request, and a push to `main` | Install, build, format check, lint, type check, tests |
+| `check.yml` | Every pull request, and a push to `main` | Install, build, format check, lint, type check |
 | `version.yml` | Every pull request, and a label added or removed | Fails without exactly one of `major`, `minor`, `patch`, `no-release`; into an integration branch, comments the version merging it releases |
 | `release.yml` | A pull request merged into any base but `main` | Publishes the build at the next version and creates its GitHub release, which tags the merge commit |
 | `commitlint.yml`, `renovate-config.yml`, `report-task-status.yml` | Pull requests | Commit rules, Renovate's config, the task's status (doc-6, doc-7) |

@@ -10,5 +10,5 @@
     "verbatimModuleSyntax": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "test", "dist/index.d.ts"]
+  "include": ["*.ts", "dist/index.d.ts"]
 }
