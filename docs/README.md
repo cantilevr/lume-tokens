@@ -9,9 +9,11 @@ Each app owns its components and builds them on these values; branding changes t
 |---|---|
 | Tool | Style Dictionary 4 |
 | Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px |
+| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, and a `selector` when it isn't set on `:root`. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` |
 | Outputs | `tokens.css`, CSS variables under shadcn's names, for the web apps; a TypeScript module with hex colours and px sizes, for the emails and later React Native |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
+| Scripts | `pnpm build` writes the outputs to `dist/`; `pnpm test` builds them and checks them against the table below |
 
 ```json
 { "color": { "primary": { "$value": "#171717", "$type": "color" } } }

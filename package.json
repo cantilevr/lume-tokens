@@ -1,0 +1,34 @@
+{
+  "name": "@cantilevr/lume-tokens",
+  "version": "0.0.0",
+  "description": "lume's design tokens",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cantilevr/lume-tokens.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "style-dictionary": "4.4.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24"
+  }
+}
