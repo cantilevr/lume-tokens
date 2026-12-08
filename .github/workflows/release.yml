@@ -2,6 +2,17 @@ name: release
 on:
   pull_request:
     types: [closed]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: The integration branch to rebuild, never main
+        required: true
+        type: string
+      bump:
+        description: The release label the rebuild takes
+        required: true
+        type: choice
+        options: [patch, minor, major]
 concurrency:
   group: release
   cancel-in-progress: false
@@ -10,19 +21,50 @@ permissions:
   packages: write
 jobs:
   release:
-    if: github.event.pull_request.merged && github.base_ref != 'main'
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged && github.base_ref != 'main')
     runs-on: ubuntu-latest
-    env:
-      SHA: ${{ github.event.pull_request.merge_commit_sha }}
     steps:
+      - id: target
+        name: Target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ inputs.branch }}
+          BUMP: ${{ inputs.bump }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            if [ "$BRANCH" = main ]; then
+              echo "main is never rebuilt; give an integration branch" >&2
+              exit 1
+            fi
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" -q .object.sha) || {
+              echo "no branch $BRANCH" >&2
+              exit 1
+            }
+            {
+              echo "sha=$sha"
+              echo "labels=$BUMP"
+              echo "notes=Rebuild of $BRANCH at ${sha:0:7}"
+            } >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "sha=$MERGE_SHA"
+              echo "labels=$LABELS"
+              echo "notes=#$PR $TITLE"
+            } >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          ref: ${{ steps.target.outputs.sha }}
       - id: next
         name: Next version
         env:
           GH_TOKEN: ${{ github.token }}
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          LABELS: ${{ steps.target.outputs.labels }}
         run: |
           tag=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
           scripts/version.sh "$LABELS" "$tag" >> "$GITHUB_OUTPUT"
@@ -49,9 +91,9 @@ jobs:
         if: steps.next.outputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.target.outputs.sha }}
           VERSION: ${{ steps.next.outputs.version }}
           BUMP: ${{ steps.next.outputs.bump }}
-          PR: ${{ github.event.pull_request.number }}
-          TITLE: ${{ github.event.pull_request.title }}
+          NOTES: ${{ steps.target.outputs.notes }}
         run: |
-          gh release create "v$VERSION" --target "$SHA" --title "v$VERSION" --notes "#$PR $TITLE ($BUMP)"
+          gh release create "v$VERSION" --target "$SHA" --title "v$VERSION" --notes "$NOTES ($BUMP)"
