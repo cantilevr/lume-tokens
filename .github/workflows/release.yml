@@ -24,10 +24,12 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged && github.base_ref != 'main')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
       - id: target
         name: Target
         env:
-          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           BRANCH: ${{ inputs.branch }}
           BUMP: ${{ inputs.bump }}
@@ -37,14 +39,16 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then
-            if [ "$BRANCH" = main ]; then
-              echo "main is never rebuilt; give an integration branch" >&2
+            if [[ ! $BRANCH =~ ^[^/]+/[^/]+$ || $BRANCH == refs/* || $BRANCH == lume-* ]]; then
+              echo "not an integration branch: $BRANCH" >&2
               exit 1
             fi
-            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" -q .object.sha) || {
+            sha=$(git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" |
+              awk -v ref="refs/heads/$BRANCH" '$2 == ref { print $1 }') || true
+            if [ -z "$sha" ]; then
               echo "no branch $BRANCH" >&2
               exit 1
-            }
+            fi
             {
               echo "sha=$sha"
               echo "labels=$BUMP"

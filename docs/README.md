@@ -87,5 +87,7 @@ or renamed is `major`; one added, or a value changed on purpose, is `minor`; a w
 - After an integration branch rebases onto `main`, its head is rebuilt by running `release.yml` by
   hand (doc-6, Tasks with no milestone) with the branch and a bump, `patch`, `minor` or `major`, in
   place of the label: it versions, publishes and tags the head as a merge would, and its release notes
-  read `Rebuild of <branch> at <short sha> (<bump>)`. It refuses `main`.
+  read `Rebuild of <branch> at <short sha> (<bump>)`. It takes only an integration branch: a name of
+  the form `<a>/<b>`, not starting `lume-` nor `refs/`, that exists on `origin`; it checks out the
+  head it found there, and refuses anything else before building.
 - Renovate labels its pull requests `no-release`; one that changes the build's output is relabelled.
