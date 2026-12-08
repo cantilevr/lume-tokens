@@ -88,6 +88,8 @@ or renamed is `major`; one added, or a value changed on purpose, is `minor`; a w
   hand (doc-6, Tasks with no milestone) with the branch and a bump, `patch`, `minor` or `major`, in
   place of the label: it versions, publishes and tags the head as a merge would, and its release notes
   read `Rebuild of <branch> at <short sha> (<bump>)`. It takes only an integration branch: a name of
-  the form `<a>/<b>`, not starting `lume-` nor `refs/`, that exists on `origin`; it checks out the
-  head it found there, and refuses anything else before building.
+  the form `<a>/<b>`, not starting `lume-`, `refs/` nor `renovate/`, that exists on `origin`; it
+  checks out the head it found there, and refuses anything else before building. It also refuses a
+  head that already carries a `v*` tag, since it is released. A run that fails partway is recovered
+  with "Re-run failed jobs" on that run, not by running the workflow again.
 - Renovate labels its pull requests `no-release`; one that changes the build's output is relabelled.

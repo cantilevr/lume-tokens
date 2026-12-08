@@ -39,7 +39,7 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then
-            if [[ ! $BRANCH =~ ^[^/]+/[^/]+$ || $BRANCH == refs/* || $BRANCH == lume-* ]]; then
+            if [[ ! $BRANCH =~ ^[^/]+/[^/]+$ || $BRANCH == refs/* || $BRANCH == lume-* || $BRANCH == renovate/* ]]; then
               echo "not an integration branch: $BRANCH" >&2
               exit 1
             fi
@@ -47,6 +47,12 @@ jobs:
               awk -v ref="refs/heads/$BRANCH" '$2 == ref { print $1 }') || true
             if [ -z "$sha" ]; then
               echo "no branch $BRANCH" >&2
+              exit 1
+            fi
+            tag=$(git ls-remote --tags origin 'v*' |
+              awk -v sha="$sha" '$1 == sha { sub(/^refs\/tags\//, "", $2); sub(/\^\{\}$/, "", $2); print $2; exit }')
+            if [ -n "$tag" ]; then
+              echo "$BRANCH's head ${sha:0:7} is already released as $tag" >&2
               exit 1
             fi
             {
