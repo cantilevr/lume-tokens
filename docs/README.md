@@ -77,11 +77,19 @@ or renamed is `major`; one added, or a value changed on purpose, is `minor`; a w
 |---|---|---|
 | `check.yml` | Every pull request, and a push to `main` | Install, build, format check, lint, type check |
 | `version.yml` | Every pull request, and a label added or removed | Fails without exactly one of `major`, `minor`, `patch`, `no-release`; into an integration branch, comments the version merging it releases |
-| `release.yml` | A pull request merged into any base but `main` | Publishes the build at the next version and creates its GitHub release, which tags the merge commit |
+| `release.yml` | A pull request merged into any base but `main`; or run by hand with an integration branch and a bump | Publishes the build at the next version and creates its GitHub release, which tags the merge commit, or the branch's head when run by hand |
 | `commitlint.yml`, `renovate-config.yml`, `report-task-status.yml` | Pull requests | Commit rules, Renovate's config, the task's status (doc-6, doc-7) |
 
 - `scripts/version.sh` computes the version from the label and the latest release: the first release is
   0.1.0, then the label's bump; `no-release` releases nothing. The version is set only in the published
   package, never committed.
 - Nothing runs on a push to `main`, so landing a milestone never releases.
+- After an integration branch rebases onto `main`, its head is rebuilt by running `release.yml` by
+  hand (doc-6, Tasks with no milestone) with the branch and a bump, `patch`, `minor` or `major`, in
+  place of the label: it versions, publishes and tags the head as a merge would, and its release notes
+  read `Rebuild of <branch> at <short sha> (<bump>)`. It takes only an integration branch: a name of
+  the form `<a>/<b>`, not starting `lume-`, `refs/` nor `renovate/`, that exists on `origin`; it
+  checks out the head it found there, and refuses anything else before building. It also refuses a
+  head that already carries a `v*` tag, since it is released. A run that fails partway is recovered
+  with "Re-run failed jobs" on that run, not by running the workflow again.
 - Renovate labels its pull requests `no-release`; one that changes the build's output is relabelled.
