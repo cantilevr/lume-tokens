@@ -14,7 +14,7 @@ Each app owns its components and builds them on these values; branding changes t
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
 | Scripts | `pnpm build` writes the outputs to `dist/`; `format`, `format:check`, `lint` and `typecheck` check the repo |
-| Checks | Prettier's defaults with a 100-character line; ESLint with typescript-eslint; `tsc` |
+| Checks | Prettier's defaults with a 100-character line; ESLint with typescript-eslint, type-aware on the TypeScript files so `@typescript-eslint/no-deprecated` fails lint on any deprecated API: a dependency bump that deprecates one we use brings its migration; `tsc` |
 
 ```json
 { "color": { "primary": { "$value": "#171717", "$type": "color" } } }
