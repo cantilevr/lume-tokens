@@ -1,0 +1,14 @@
+{
+  "breakpoint": {
+    "md": {
+      "$value": "768px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--breakpoint-md",
+          "media": "--breakpoint-md"
+        }
+      }
+    }
+  }
+}
