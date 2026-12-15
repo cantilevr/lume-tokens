@@ -22,10 +22,10 @@ Each app owns its components and builds them on these values; branding changes t
 
 ## The tokens
 
-shadcn's neutral theme, light only, in hex; and the steps of spacing, type, the column and the
-breakpoint the site designs use (lume-designs `src/site/Pages.tsx`), with the values of Tailwind's
-default theme and under its theme names, so that in Console and Cellar the tokens' values are the ones
-Tailwind would give.
+shadcn's neutral theme, light only, in hex; and the steps of spacing, type, the column, the
+breakpoint and the border width the site designs use (lume-designs `src/site/Pages.tsx`), with the
+values of Tailwind's default theme and under its theme names, so that in Console and Cellar the
+tokens' values are the ones Tailwind would give.
 
 | Token | CSS variable | Value |
 |---|---|---|
@@ -50,6 +50,7 @@ Tailwind would give.
 | `color.sidebar-border` | `--sidebar-border` | `#e5e5e5` |
 | `color.sidebar-ring` | `--sidebar-ring` | `#a1a1a1` |
 | `radius.base` | `--radius` | `10px` |
+| `border-width.default` | `--default-border-width` | `1px` |
 | `size.control` | `--control-height` | `36px`; `44px` under `[data-pointer="touch"]` |
 | `font.sans` | `--font-sans` | `"Geist Variable", ui-sans-serif, system-ui, sans-serif` |
 | `spacing.base` | `--spacing` | `4px` |
@@ -73,13 +74,16 @@ Tailwind would give.
   explicitly because lume-site's lint refuses `calc()`. `--spacing-1\.5` is the name Tailwind gives
   the `1.5` step.
 - `container.3xl` is the column the site's pages are set in; `breakpoint.md` is where they widen.
-- The TypeScript module exports `breakpoint`, `color`, `container`, `font`, `fontWeight`, `leading`,
-  `radius`, `size`, `spacing`, `text` and `tracking`, each group and each token under its name in
-  camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`, `radius.base`, `font.sans`,
-  `text.smLineHeight`, `fontWeight.semibold`; a name that isn't an identifier is a quoted key:
-  `spacing["1.5"]`, `container["3xl"]`, `text["2xlLineHeight"]`. `size.control` is `36px` and
-  `size.controlTouch` is `44px`. Values are strings, as tokens.css writes them: hex colours, px sizes,
-  the font stack as written above, `"600"`, `"calc(1 / 0.75)"`.
+- `border-width.default` is the width of a plain border: the width Tailwind's `border` and `divide`
+  take when its theme sets no `--default-border-width`, as its default theme doesn't.
+- The TypeScript module exports `borderWidth`, `breakpoint`, `color`, `container`, `font`,
+  `fontWeight`, `leading`, `radius`, `size`, `spacing`, `text` and `tracking`, each group and each
+  token under its name in camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`,
+  `radius.base`, `font.sans`, `text.smLineHeight`, `fontWeight.semibold`; a name that isn't an
+  identifier is a quoted key: `spacing["1.5"]`, `container["3xl"]`, `text["2xlLineHeight"]`.
+  `size.control` is `36px`, `size.controlTouch` is `44px` and `borderWidth.default` is `1px`. Values
+  are strings, as tokens.css writes them: hex colours, px sizes, the font stack as written above,
+  `"600"`, `"calc(1 / 0.75)"`.
 - Geist is loaded by each app; an email shows the system font, since email clients don't load it.
 - Dark mode isn't defined; branding will set it.
 
