@@ -6,6 +6,7 @@ const css = (token: TransformedToken) =>
     name: string;
     selector?: string;
     media?: boolean;
+    query?: string;
   };
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
@@ -24,14 +25,18 @@ StyleDictionary.registerFormat({
   name: "lume/css",
   format: ({ dictionary }) => {
     const blocks = new Map<string, string[]>();
+    const queries: string[] = [];
     const media: string[] = [];
     for (const token of dictionary.allTokens) {
-      const { name, selector = ":root", media: isMedia } = css(token);
+      const { name, selector = ":root", media: isMedia, query } = css(token);
       blocks.set(selector, [...(blocks.get(selector) ?? []), `  ${name}: ${token.$value};`]);
+      if (query)
+        queries.push(`@media ${query} {\n  :root {\n    ${name}: ${token.$value};\n  }\n}\n`);
       if (isMedia) media.push(`@custom-media ${name} (min-width: ${token.$value});\n`);
     }
     return [
       ...[...blocks].map(([selector, lines]) => `${selector} {\n${lines.join("\n")}\n}\n`),
+      ...queries,
       media.join(""),
     ]
       .filter(Boolean)
