@@ -1,0 +1,12 @@
+{
+  "tracking": {
+    "tight": {
+      "$value": "-0.025em",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--tracking-tight"
+        }
+      }
+    }
+  }
+}

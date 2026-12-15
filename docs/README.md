@@ -8,9 +8,9 @@ Each app owns its components and builds them on these values; branding changes t
 | Part | Choice |
 |---|---|
 | Tool | Style Dictionary 4 |
-| Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px |
-| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, and a `selector` when it isn't set on `:root`. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` |
-| Outputs | `tokens.css`, CSS variables under shadcn's names, for the web apps; a TypeScript module with hex colours and px sizes, for the emails and later React Native |
+| Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px, and Tailwind's own forms where px would change the value (line heights as ratios, letter spacing in em), which those tokens carry without a `$type`, since the format's types don't allow them |
+| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, and `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` |
+| Outputs | `tokens.css`, CSS variables under shadcn's and Tailwind's theme names and the breakpoint's `@custom-media`, for the web apps; a TypeScript module with the same values as strings, for the emails and later React Native |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
 | Scripts | `pnpm build` writes the outputs to `dist/`; `format`, `format:check`, `lint` and `typecheck` check the repo |
@@ -22,7 +22,10 @@ Each app owns its components and builds them on these values; branding changes t
 
 ## The tokens
 
-shadcn's neutral theme, light only, in hex.
+shadcn's neutral theme, light only, in hex; and the steps of spacing, type, the column and the
+breakpoint the site designs use (lume-designs `src/site/Pages.tsx`), with the values of Tailwind's
+default theme and under its theme names, so that in Console and Cellar the tokens' values are the ones
+Tailwind would give.
 
 | Token | CSS variable | Value |
 |---|---|---|
@@ -49,12 +52,34 @@ shadcn's neutral theme, light only, in hex.
 | `radius.base` | `--radius` | `10px` |
 | `size.control` | `--control-height` | `36px`; `44px` under `[data-pointer="touch"]` |
 | `font.sans` | `--font-sans` | `"Geist Variable", ui-sans-serif, system-ui, sans-serif` |
+| `spacing.base` | `--spacing` | `4px` |
+| `spacing.1`, `spacing.1.5`, `spacing.2`, `spacing.3`, `spacing.4` | `--spacing-1`, `--spacing-1\.5`, `--spacing-2`, `--spacing-3`, `--spacing-4` | `4px`, `6px`, `8px`, `12px`, `16px` |
+| `spacing.5`, `spacing.6`, `spacing.8`, `spacing.10` | `--spacing-5`, `--spacing-6`, `--spacing-8`, `--spacing-10` | `20px`, `24px`, `32px`, `40px` |
+| `text.xs`, `text.xs-line-height` | `--text-xs`, `--text-xs--line-height` | `12px`, `calc(1 / 0.75)` |
+| `text.sm`, `text.sm-line-height` | `--text-sm`, `--text-sm--line-height` | `14px`, `calc(1.25 / 0.875)` |
+| `text.base`, `text.base-line-height` | `--text-base`, `--text-base--line-height` | `16px`, `calc(1.5 / 1)` |
+| `text.lg`, `text.lg-line-height` | `--text-lg`, `--text-lg--line-height` | `18px`, `calc(1.75 / 1.125)` |
+| `text.xl`, `text.xl-line-height` | `--text-xl`, `--text-xl--line-height` | `20px`, `calc(1.75 / 1.25)` |
+| `text.2xl`, `text.2xl-line-height` | `--text-2xl`, `--text-2xl--line-height` | `24px`, `calc(2 / 1.5)` |
+| `text.3xl`, `text.3xl-line-height` | `--text-3xl`, `--text-3xl--line-height` | `30px`, `calc(2.25 / 1.875)` |
+| `font-weight.semibold` | `--font-weight-semibold` | `600` |
+| `leading.relaxed` | `--leading-relaxed` | `1.625` |
+| `tracking.tight` | `--tracking-tight` | `-0.025em` |
+| `container.3xl` | `--container-3xl` | `768px` |
+| `breakpoint.md` | `--breakpoint-md`, and `@custom-media --breakpoint-md` | `768px`; `(min-width: 768px)` |
 
 - `size.control` is every control's least height: 36px with a mouse, 44px on touch.
-- The TypeScript module exports `color`, `radius`, `size` and `font`, each token under its name in
-  camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`, `radius.base`, `font.sans`.
-  `size.control` is `36px` and `size.controlTouch` is `44px`. Values are strings: hex colours, px
-  sizes, the font stack as written above.
+- `spacing.base` is the step Tailwind multiplies; the `spacing.<n>` steps are `n` times it, set
+  explicitly because lume-site's lint refuses `calc()`. `--spacing-1\.5` is the name Tailwind gives
+  the `1.5` step.
+- `container.3xl` is the column the site's pages are set in; `breakpoint.md` is where they widen.
+- The TypeScript module exports `breakpoint`, `color`, `container`, `font`, `fontWeight`, `leading`,
+  `radius`, `size`, `spacing`, `text` and `tracking`, each group and each token under its name in
+  camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`, `radius.base`, `font.sans`,
+  `text.smLineHeight`, `fontWeight.semibold`; a name that isn't an identifier is a quoted key:
+  `spacing["1.5"]`, `container["3xl"]`, `text["2xlLineHeight"]`. `size.control` is `36px` and
+  `size.controlTouch` is `44px`. Values are strings, as tokens.css writes them: hex colours, px sizes,
+  the font stack as written above, `"600"`, `"calc(1 / 0.75)"`.
 - Geist is loaded by each app; an email shows the system font, since email clients don't load it.
 - Dark mode isn't defined; branding will set it.
 

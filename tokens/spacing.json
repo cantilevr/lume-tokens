@@ -1,0 +1,94 @@
+{
+  "spacing": {
+    "1": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-1"
+        }
+      }
+    },
+    "2": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-2"
+        }
+      }
+    },
+    "3": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-3"
+        }
+      }
+    },
+    "4": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-4"
+        }
+      }
+    },
+    "5": {
+      "$value": "20px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-5"
+        }
+      }
+    },
+    "6": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-6"
+        }
+      }
+    },
+    "8": {
+      "$value": "32px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-8"
+        }
+      }
+    },
+    "10": {
+      "$value": "40px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-10"
+        }
+      }
+    },
+    "base": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing"
+        }
+      }
+    },
+    "1.5": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--spacing-1\\.5"
+        }
+      }
+    }
+  }
+}

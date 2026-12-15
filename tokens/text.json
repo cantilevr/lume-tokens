@@ -1,0 +1,123 @@
+{
+  "text": {
+    "xs": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-xs"
+        }
+      }
+    },
+    "xs-line-height": {
+      "$value": "calc(1 / 0.75)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-xs--line-height"
+        }
+      }
+    },
+    "sm": {
+      "$value": "14px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-sm"
+        }
+      }
+    },
+    "sm-line-height": {
+      "$value": "calc(1.25 / 0.875)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-sm--line-height"
+        }
+      }
+    },
+    "base": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-base"
+        }
+      }
+    },
+    "base-line-height": {
+      "$value": "calc(1.5 / 1)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-base--line-height"
+        }
+      }
+    },
+    "lg": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-lg"
+        }
+      }
+    },
+    "lg-line-height": {
+      "$value": "calc(1.75 / 1.125)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-lg--line-height"
+        }
+      }
+    },
+    "xl": {
+      "$value": "20px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-xl"
+        }
+      }
+    },
+    "xl-line-height": {
+      "$value": "calc(1.75 / 1.25)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-xl--line-height"
+        }
+      }
+    },
+    "2xl": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-2xl"
+        }
+      }
+    },
+    "2xl-line-height": {
+      "$value": "calc(2 / 1.5)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-2xl--line-height"
+        }
+      }
+    },
+    "3xl": {
+      "$value": "30px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-3xl"
+        }
+      }
+    },
+    "3xl-line-height": {
+      "$value": "calc(2.25 / 1.875)",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--text-3xl--line-height"
+        }
+      }
+    }
+  }
+}

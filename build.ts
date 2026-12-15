@@ -2,7 +2,11 @@ import StyleDictionary from "style-dictionary";
 import type { TransformedToken } from "style-dictionary/types";
 
 const css = (token: TransformedToken) =>
-  token.$extensions["com.cantilevr.css"] as { name: string; selector?: string };
+  token.$extensions["com.cantilevr.css"] as {
+    name: string;
+    selector?: string;
+    media?: boolean;
+  };
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
@@ -10,8 +14,8 @@ const groups = (tokens: TransformedToken[]) => {
   const out: Record<string, Record<string, string>> = {};
   for (const token of tokens) {
     const [group, ...rest] = token.path;
-    out[group] ??= {};
-    out[group][camel(rest.join("-"))] = token.$value;
+    const values = (out[camel(group)] ??= {});
+    values[camel(rest.join("-"))] = String(token.$value);
   }
   return out;
 };
@@ -20,12 +24,17 @@ StyleDictionary.registerFormat({
   name: "lume/css",
   format: ({ dictionary }) => {
     const blocks = new Map<string, string[]>();
+    const media: string[] = [];
     for (const token of dictionary.allTokens) {
-      const { name, selector = ":root" } = css(token);
+      const { name, selector = ":root", media: isMedia } = css(token);
       blocks.set(selector, [...(blocks.get(selector) ?? []), `  ${name}: ${token.$value};`]);
+      if (isMedia) media.push(`@custom-media ${name} (min-width: ${token.$value});\n`);
     }
-    return [...blocks]
-      .map(([selector, lines]) => `${selector} {\n${lines.join("\n")}\n}\n`)
+    return [
+      ...[...blocks].map(([selector, lines]) => `${selector} {\n${lines.join("\n")}\n}\n`),
+      media.join(""),
+    ]
+      .filter(Boolean)
       .join("\n");
   },
 });
@@ -43,7 +52,10 @@ StyleDictionary.registerFormat({
   format: ({ dictionary }) =>
     Object.entries(groups(dictionary.allTokens))
       .map(([group, values]) => {
-        const keys = Object.keys(values).map((key) => `  readonly ${key}: string`);
+        const keys = Object.keys(values).map(
+          (key) =>
+            `  readonly ${/^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)}: string`,
+        );
         return `export declare const ${group}: {\n${keys.join("\n")}\n}\n`;
       })
       .join("\n"),
@@ -55,6 +67,7 @@ const sd = new StyleDictionary({
   log: { verbosity: "verbose" },
   platforms: {
     web: {
+      transforms: ["name/kebab"],
       buildPath: "dist/",
       files: [
         { destination: "tokens.css", format: "lume/css" },
