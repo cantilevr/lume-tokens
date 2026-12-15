@@ -5,7 +5,7 @@ const css = (token: TransformedToken) =>
   token.$extensions["com.cantilevr.css"] as {
     name: string;
     selector?: string;
-    media?: string;
+    media?: boolean;
   };
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
@@ -26,9 +26,9 @@ StyleDictionary.registerFormat({
     const blocks = new Map<string, string[]>();
     const media: string[] = [];
     for (const token of dictionary.allTokens) {
-      const { name, selector = ":root", media: query } = css(token);
+      const { name, selector = ":root", media: isMedia } = css(token);
       blocks.set(selector, [...(blocks.get(selector) ?? []), `  ${name}: ${token.$value};`]);
-      if (query) media.push(`@custom-media ${query} (min-width: ${token.$value});\n`);
+      if (isMedia) media.push(`@custom-media ${name} (min-width: ${token.$value});\n`);
     }
     return [
       ...[...blocks].map(([selector, lines]) => `${selector} {\n${lines.join("\n")}\n}\n`),

@@ -6,7 +6,7 @@
       "$extensions": {
         "com.cantilevr.css": {
           "name": "--breakpoint-md",
-          "media": "--breakpoint-md"
+          "media": true
         }
       }
     }

@@ -8,9 +8,9 @@ Each app owns its components and builds them on these values; branding changes t
 | Part | Choice |
 |---|---|
 | Tool | Style Dictionary 4 |
-| Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px, and Tailwind's own forms where px would change the value (line heights as ratios, letter spacing in em) |
-| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, and a `media` that also declares it as `@custom-media <media> (min-width: <value>)`, since a media query can't read a variable. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` |
-| Outputs | `tokens.css`, CSS variables under shadcn's names, for the web apps; a TypeScript module with hex colours and px sizes, for the emails and later React Native |
+| Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px, and Tailwind's own forms where px would change the value (line heights as ratios, letter spacing in em), which those tokens carry without a `$type`, since the format's types don't allow them |
+| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, and `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` |
+| Outputs | `tokens.css`, CSS variables under shadcn's and Tailwind's theme names and the breakpoint's `@custom-media`, for the web apps; a TypeScript module with the same values as strings, for the emails and later React Native |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
 | Scripts | `pnpm build` writes the outputs to `dist/`; `format`, `format:check`, `lint` and `typecheck` check the repo |
