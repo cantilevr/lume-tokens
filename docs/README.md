@@ -9,7 +9,7 @@ Each app owns its components and builds them on these values; branding changes t
 |---|---|
 | Tool | Style Dictionary 4 |
 | Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px, and Tailwind's own forms where px would change the value (line heights as ratios, letter spacing in em), which those tokens carry without a `$type`, since the format's types don't allow them |
-| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, and `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` |
+| CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable, and a `query` to also set it on `:root` under `@media <query>`. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
 | Outputs | `tokens.css`, CSS variables under shadcn's and Tailwind's theme names and the breakpoint's `@custom-media`, for the web apps; a TypeScript module with the same values as strings, for the emails and later React Native |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
@@ -51,7 +51,7 @@ tokens' values are the ones Tailwind would give.
 | `color.sidebar-ring` | `--sidebar-ring` | `#a1a1a1` |
 | `radius.base` | `--radius` | `10px` |
 | `border-width.default` | `--default-border-width` | `1px` |
-| `size.control` | `--control-height` | `36px`; `44px` under `[data-pointer="touch"]` |
+| `size.control` | `--control-height` | `36px`; `44px` under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
 | `font.sans` | `--font-sans` | `"Geist Variable", ui-sans-serif, system-ui, sans-serif` |
 | `spacing.base` | `--spacing` | `4px` |
 | `spacing.1`, `spacing.1.5`, `spacing.2`, `spacing.3`, `spacing.4` | `--spacing-1`, `--spacing-1\.5`, `--spacing-2`, `--spacing-3`, `--spacing-4` | `4px`, `6px`, `8px`, `12px`, `16px` |
@@ -69,7 +69,9 @@ tokens' values are the ones Tailwind would give.
 | `container.3xl` | `--container-3xl` | `768px` |
 | `breakpoint.md` | `--breakpoint-md`, and `@custom-media --breakpoint-md` | `768px`; `(min-width: 768px)` |
 
-- `size.control` is every control's least height: 36px with a mouse, 44px on touch.
+- `size.control` is every control's least height: 36px with a mouse, 44px on touch. `@media (pointer:
+  coarse)` gives the touch height without JavaScript, for lume-cellar's pages; Console also sets
+  `data-pointer` on `<html>` from the same media query.
 - `spacing.base` is the step Tailwind multiplies; the `spacing.<n>` steps are `n` times it, set
   explicitly because lume-site's lint refuses `calc()`. `--spacing-1\.5` is the name Tailwind gives
   the `1.5` step.

@@ -15,7 +15,8 @@
       "$extensions": {
         "com.cantilevr.css": {
           "name": "--control-height",
-          "selector": "[data-pointer=\"touch\"]"
+          "selector": "[data-pointer=\"touch\"]",
+          "query": "(pointer: coarse)"
         }
       }
     }
