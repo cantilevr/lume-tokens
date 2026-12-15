@@ -1,0 +1,13 @@
+{
+  "border-width": {
+    "default": {
+      "$value": "1px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--default-border-width"
+        }
+      }
+    }
+  }
+}
