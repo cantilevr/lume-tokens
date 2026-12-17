@@ -118,11 +118,20 @@ or renamed is `major`; one added, or a value changed on purpose, is `minor`; a w
 
 ## Comments
 
-As `lume-backlog`'s Engineering conventions (doc-7, Comments) say: a comment is written only for what
-the code doesn't say, such as a unit, a non-obvious constraint, a measured reason, a pointer to a doc
-or a script's usage. Doc comments follow the same rule. None narrates what the code does, where a
-value came from or why it changed; a reason or constraint the code can't hold goes in these docs, and
-the pull request holds the history. Review checks this, not lint.
+`lume-backlog`'s Engineering conventions (doc-7, Comments) set the rule: a comment is written only
+for what the code doesn't say, such as a non-obvious constraint, a measured reason for an unusual
+choice, or a pointer to the doc that explains it. No narrating, no comment that restates the line
+below it, no doc block added for its own sake, no section banners; long reasoning goes in a doc, and
+the comment points to it.
+
+Here, as agreed in LUME-279:
+
+- A unit and a script's usage are things the code doesn't say, so they stay.
+- Doc comments follow the same rule.
+- No comment says where a value came from or why the code changed; the pull request holds that.
+- A comment that is removed but held a reason or a constraint these docs lack moves it here.
+- Generated code is left as it is.
+- Review checks this, not lint.
 
 ## Checks and releases
 
