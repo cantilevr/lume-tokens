@@ -128,7 +128,8 @@ Here, as agreed in LUME-279:
 
 - A unit and a script's usage are things the code doesn't say, so they stay.
 - Doc comments follow the same rule.
-- No comment says where a value came from or why the code changed; the pull request holds that.
+- No comment says where a value came from or why the code changed; that belongs in the pull request,
+  or in these docs when it is a reason they lack.
 - A comment that is removed but held a reason or a constraint these docs lack moves it here.
 - Generated code is left as it is.
 - Review checks this, not lint.
