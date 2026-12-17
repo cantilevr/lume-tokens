@@ -1,7 +1,7 @@
 {
   "text": {
     "xs": {
-      "$value": "12px",
+      "$value": "0.75rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -18,7 +18,7 @@
       }
     },
     "sm": {
-      "$value": "14px",
+      "$value": "0.875rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -35,7 +35,7 @@
       }
     },
     "base": {
-      "$value": "16px",
+      "$value": "1rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -52,7 +52,7 @@
       }
     },
     "lg": {
-      "$value": "18px",
+      "$value": "1.125rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -69,7 +69,7 @@
       }
     },
     "xl": {
-      "$value": "20px",
+      "$value": "1.25rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -86,7 +86,7 @@
       }
     },
     "2xl": {
-      "$value": "24px",
+      "$value": "1.5rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -103,7 +103,7 @@
       }
     },
     "3xl": {
-      "$value": "30px",
+      "$value": "1.875rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {

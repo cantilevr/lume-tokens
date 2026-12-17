@@ -1,7 +1,7 @@
 {
   "breakpoint": {
     "sm": {
-      "$value": "640px",
+      "$value": "40rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -11,7 +11,7 @@
       }
     },
     "md": {
-      "$value": "768px",
+      "$value": "48rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {

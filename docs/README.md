@@ -8,7 +8,7 @@ Each app owns its components and builds them on these values; branding changes t
 | Part | Choice |
 |---|---|
 | Tool | Style Dictionary 4 |
-| Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px, and Tailwind's own forms where px would change the value (line heights as ratios, letter spacing in em), which those tokens carry without a `$type`, since the format's types don't allow them |
+| Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in rem (the border width in px, a 1px hairline as in Tailwind's theme), and Tailwind's own forms for line heights (ratios) and letter spacing (em), which those tokens carry without a `$type`, since the format's types don't allow them |
 | CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable, and a `query` to also set it on `:root` under `@media <query>`. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
 | Outputs | `tokens.css`, CSS variables under shadcn's and Tailwind's theme names and the breakpoints' `@custom-media`, for the web apps; a TypeScript module with the same values as strings, for the emails and later React Native; `tailwind.js`, a Tailwind plugin that sets `screens` from the `breakpoint` tokens |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
@@ -22,11 +22,11 @@ Each app owns its components and builds them on these values; branding changes t
 
 ## The tokens
 
-shadcn's neutral theme, light only, in hex; and the steps of spacing, type, the column, the
-breakpoint and the border width the site designs use (lume-designs `src/site/Pages.tsx`), and the
-`sm` breakpoint Console's components use; with the
-values of Tailwind's default theme and under its theme names, so that in Console and Cellar the
-tokens' values are the ones Tailwind would give.
+shadcn's neutral theme, light only, in hex; the steps of spacing, type, the column, the breakpoint
+and the border width the site designs use (lume-designs `src/site/Pages.tsx`); and the `sm`
+breakpoint Console's components use. They take the values of Tailwind's default theme, in its units
+and under its theme names, so that in Console and Cellar the tokens' values are the ones Tailwind
+would give. Sizes are in rem so they follow the reader's font size; px below is at a 16px root.
 
 | Token | CSS variable | Value |
 |---|---|---|
@@ -50,26 +50,26 @@ tokens' values are the ones Tailwind would give.
 | `color.sidebar-accent-foreground` | `--sidebar-accent-foreground` | `#171717` |
 | `color.sidebar-border` | `--sidebar-border` | `#e5e5e5` |
 | `color.sidebar-ring` | `--sidebar-ring` | `#a1a1a1` |
-| `radius.base` | `--radius` | `10px` |
+| `radius.base` | `--radius` | `0.625rem` (10px) |
 | `border-width.default` | `--default-border-width` | `1px` |
-| `size.control` | `--control-height` | `36px`; `44px` under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
+| `size.control` | `--control-height` | `2.25rem` (36px); `2.75rem` (44px) under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
 | `font.sans` | `--font-sans` | `"Geist Variable", ui-sans-serif, system-ui, sans-serif` |
-| `spacing.base` | `--spacing` | `4px` |
-| `spacing.1`, `spacing.1.5`, `spacing.2`, `spacing.3`, `spacing.4` | `--spacing-1`, `--spacing-1\.5`, `--spacing-2`, `--spacing-3`, `--spacing-4` | `4px`, `6px`, `8px`, `12px`, `16px` |
-| `spacing.5`, `spacing.6`, `spacing.8`, `spacing.10` | `--spacing-5`, `--spacing-6`, `--spacing-8`, `--spacing-10` | `20px`, `24px`, `32px`, `40px` |
-| `text.xs`, `text.xs-line-height` | `--text-xs`, `--text-xs--line-height` | `12px`, `calc(1 / 0.75)` |
-| `text.sm`, `text.sm-line-height` | `--text-sm`, `--text-sm--line-height` | `14px`, `calc(1.25 / 0.875)` |
-| `text.base`, `text.base-line-height` | `--text-base`, `--text-base--line-height` | `16px`, `calc(1.5 / 1)` |
-| `text.lg`, `text.lg-line-height` | `--text-lg`, `--text-lg--line-height` | `18px`, `calc(1.75 / 1.125)` |
-| `text.xl`, `text.xl-line-height` | `--text-xl`, `--text-xl--line-height` | `20px`, `calc(1.75 / 1.25)` |
-| `text.2xl`, `text.2xl-line-height` | `--text-2xl`, `--text-2xl--line-height` | `24px`, `calc(2 / 1.5)` |
-| `text.3xl`, `text.3xl-line-height` | `--text-3xl`, `--text-3xl--line-height` | `30px`, `calc(2.25 / 1.875)` |
+| `spacing.base` | `--spacing` | `0.25rem` (4px) |
+| `spacing.1`, `spacing.1.5`, `spacing.2`, `spacing.3`, `spacing.4` | `--spacing-1`, `--spacing-1\.5`, `--spacing-2`, `--spacing-3`, `--spacing-4` | `0.25rem`, `0.375rem`, `0.5rem`, `0.75rem`, `1rem` (4–16px) |
+| `spacing.5`, `spacing.6`, `spacing.8`, `spacing.10` | `--spacing-5`, `--spacing-6`, `--spacing-8`, `--spacing-10` | `1.25rem`, `1.5rem`, `2rem`, `2.5rem` (20–40px) |
+| `text.xs`, `text.xs-line-height` | `--text-xs`, `--text-xs--line-height` | `0.75rem`, `calc(1 / 0.75)` |
+| `text.sm`, `text.sm-line-height` | `--text-sm`, `--text-sm--line-height` | `0.875rem`, `calc(1.25 / 0.875)` |
+| `text.base`, `text.base-line-height` | `--text-base`, `--text-base--line-height` | `1rem`, `calc(1.5 / 1)` |
+| `text.lg`, `text.lg-line-height` | `--text-lg`, `--text-lg--line-height` | `1.125rem`, `calc(1.75 / 1.125)` |
+| `text.xl`, `text.xl-line-height` | `--text-xl`, `--text-xl--line-height` | `1.25rem`, `calc(1.75 / 1.25)` |
+| `text.2xl`, `text.2xl-line-height` | `--text-2xl`, `--text-2xl--line-height` | `1.5rem`, `calc(2 / 1.5)` |
+| `text.3xl`, `text.3xl-line-height` | `--text-3xl`, `--text-3xl--line-height` | `1.875rem`, `calc(2.25 / 1.875)` |
 | `font-weight.semibold` | `--font-weight-semibold` | `600` |
 | `leading.relaxed` | `--leading-relaxed` | `1.625` |
 | `tracking.tight` | `--tracking-tight` | `-0.025em` |
-| `container.3xl` | `--container-3xl` | `768px` |
-| `breakpoint.sm` | `--breakpoint-sm`, and `@custom-media --breakpoint-sm` | `640px`; `(min-width: 640px)` |
-| `breakpoint.md` | `--breakpoint-md`, and `@custom-media --breakpoint-md` | `768px`; `(min-width: 768px)` |
+| `container.3xl` | `--container-3xl` | `48rem` (768px) |
+| `breakpoint.sm` | `--breakpoint-sm`, and `@custom-media --breakpoint-sm` | `40rem` (640px); `(min-width: 40rem)` |
+| `breakpoint.md` | `--breakpoint-md`, and `@custom-media --breakpoint-md` | `48rem` (768px); `(min-width: 48rem)` |
 
 - `size.control` is every control's least height: 36px with a mouse, 44px on touch. `@media (pointer:
   coarse)` gives the touch height without JavaScript, for lume-cellar's pages; Console also sets
@@ -93,8 +93,8 @@ tokens' values are the ones Tailwind would give.
   token under its name in camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`,
   `radius.base`, `font.sans`, `text.smLineHeight`, `fontWeight.semibold`; a name that isn't an
   identifier is a quoted key: `spacing["1.5"]`, `container["3xl"]`, `text["2xlLineHeight"]`.
-  `size.control` is `36px`, `size.controlTouch` is `44px` and `borderWidth.default` is `1px`. Values
-  are strings, as tokens.css writes them: hex colours, px sizes, the font stack as written above,
+  `size.control` is `2.25rem`, `size.controlTouch` is `2.75rem` and `borderWidth.default` is `1px`. Values
+  are strings, as tokens.css writes them: hex colours, rem sizes (the border width in px), the font stack as written above,
   `"600"`, `"calc(1 / 0.75)"`.
 - Geist is loaded by each app; an email shows the system font, since email clients don't load it.
 - Dark mode isn't defined; branding will set it.

@@ -1,7 +1,7 @@
 {
   "size": {
     "control": {
-      "$value": "36px",
+      "$value": "2.25rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -10,7 +10,7 @@
       }
     },
     "control-touch": {
-      "$value": "44px",
+      "$value": "2.75rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
