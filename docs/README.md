@@ -93,9 +93,11 @@ would give. Sizes are in rem so they follow the reader's font size; px below is 
   token under its name in camelCase: `color.primaryForeground`, `color.sidebarAccentForeground`,
   `radius.base`, `font.sans`, `text.smLineHeight`, `fontWeight.semibold`; a name that isn't an
   identifier is a quoted key: `spacing["1.5"]`, `container["3xl"]`, `text["2xlLineHeight"]`.
-  `size.control` is `2.25rem`, `size.controlTouch` is `2.75rem` and `borderWidth.default` is `1px`. Values
-  are strings, as tokens.css writes them: hex colours, rem sizes (the border width in px), the font stack as written above,
-  `"600"`, `"calc(1 / 0.75)"`.
+  `size.control` is `2.25rem`, `size.controlTouch` is `2.75rem` and `borderWidth.default` is
+  `1px`. Values are strings, as tokens.css writes them: hex colours, rem sizes (the border width
+  in px), the font stack as written above, `"600"`, `"calc(1 / 0.75)"`. Sizes are rem here too, so
+  the module and tokens.css never disagree; an email client that doesn't read rem is the emails'
+  to handle.
 - Geist is loaded by each app; an email shows the system font, since email clients don't load it.
 - Dark mode isn't defined; branding will set it.
 
