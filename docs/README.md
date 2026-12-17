@@ -116,6 +116,14 @@ A label on the pull request, required by CI (see `lume-backlog`'s Development li
 or renamed is `major`; one added, or a value changed on purpose, is `minor`; a wrong value fixed is
 `patch`; nothing published changed is `no-release`.
 
+## Comments
+
+As `lume-backlog`'s Engineering conventions (doc-7, Comments) say: a comment is written only for what
+the code doesn't say, such as a unit, a non-obvious constraint, a measured reason, a pointer to a doc
+or a script's usage. Doc comments follow the same rule. None narrates what the code does, where a
+value came from or why it changed; a reason or constraint the code can't hold goes in these docs, and
+the pull request holds the history. Review checks this, not lint.
+
 ## Checks and releases
 
 | Workflow | Runs on | Does |

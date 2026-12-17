@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The version merging a pull request releases, from its release label (doc-6, lume-tokens labels).
+# Release labels: doc-6, lume-tokens labels.
 # Usage: version.sh <labels, comma-separated> [<latest tag>]
 # Prints "bump=<major|minor|patch|no-release>" and "version=<x.y.z>", empty when nothing is released.
 set -euo pipefail
