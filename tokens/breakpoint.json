@@ -1,5 +1,15 @@
 {
   "breakpoint": {
+    "sm": {
+      "$value": "640px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.cantilevr.css": {
+          "name": "--breakpoint-sm",
+          "media": true
+        }
+      }
+    },
     "md": {
       "$value": "768px",
       "$type": "dimension",

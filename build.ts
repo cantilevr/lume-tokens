@@ -66,6 +66,19 @@ StyleDictionary.registerFormat({
       .join("\n"),
 });
 
+StyleDictionary.registerFormat({
+  name: "lume/tailwind",
+  format: ({ dictionary }) => {
+    const screens = Object.fromEntries(
+      dictionary.allTokens
+        .filter((token) => token.path[0] === "breakpoint")
+        .map((token) => [token.path.slice(1).join("-"), String(token.$value)]),
+    );
+    const config = { theme: { extend: { screens } } };
+    return `export default {\n  handler() {},\n  config: ${JSON.stringify(config, null, 2).replace(/\n/g, "\n  ")},\n}\n`;
+  },
+});
+
 const sd = new StyleDictionary({
   source: ["tokens/*.json"],
   usesDtcg: true,
@@ -78,6 +91,7 @@ const sd = new StyleDictionary({
         { destination: "tokens.css", format: "lume/css" },
         { destination: "index.js", format: "lume/js" },
         { destination: "index.d.ts", format: "lume/dts" },
+        { destination: "tailwind.js", format: "lume/tailwind" },
       ],
     },
   },

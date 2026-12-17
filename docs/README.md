@@ -10,7 +10,7 @@ Each app owns its components and builds them on these values; branding changes t
 | Tool | Style Dictionary 4 |
 | Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in px, and Tailwind's own forms where px would change the value (line heights as ratios, letter spacing in em), which those tokens carry without a `$type`, since the format's types don't allow them |
 | CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable, and a `query` to also set it on `:root` under `@media <query>`. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
-| Outputs | `tokens.css`, CSS variables under shadcn's and Tailwind's theme names and the breakpoint's `@custom-media`, for the web apps; a TypeScript module with the same values as strings, for the emails and later React Native |
+| Outputs | `tokens.css`, CSS variables under shadcn's and Tailwind's theme names and the breakpoints' `@custom-media`, for the web apps; a TypeScript module with the same values as strings, for the emails and later React Native; `tailwind.js`, a Tailwind plugin that sets `screens` from the `breakpoint` tokens |
 | Package | `@cantilevr/lume-tokens`, from GitHub Packages |
 | Committed | The source only; the build makes the outputs |
 | Scripts | `pnpm build` writes the outputs to `dist/`; `format`, `format:check`, `lint` and `typecheck` check the repo |
@@ -23,7 +23,8 @@ Each app owns its components and builds them on these values; branding changes t
 ## The tokens
 
 shadcn's neutral theme, light only, in hex; and the steps of spacing, type, the column, the
-breakpoint and the border width the site designs use (lume-designs `src/site/Pages.tsx`), with the
+breakpoint and the border width the site designs use (lume-designs `src/site/Pages.tsx`), and the
+`sm` breakpoint Console's components use; with the
 values of Tailwind's default theme and under its theme names, so that in Console and Cellar the
 tokens' values are the ones Tailwind would give.
 
@@ -67,6 +68,7 @@ tokens' values are the ones Tailwind would give.
 | `leading.relaxed` | `--leading-relaxed` | `1.625` |
 | `tracking.tight` | `--tracking-tight` | `-0.025em` |
 | `container.3xl` | `--container-3xl` | `768px` |
+| `breakpoint.sm` | `--breakpoint-sm`, and `@custom-media --breakpoint-sm` | `640px`; `(min-width: 640px)` |
 | `breakpoint.md` | `--breakpoint-md`, and `@custom-media --breakpoint-md` | `768px`; `(min-width: 768px)` |
 
 - `size.control` is every control's least height: 36px with a mouse, 44px on touch. `@media (pointer:
@@ -76,6 +78,14 @@ tokens' values are the ones Tailwind would give.
   explicitly because lume-site's lint refuses `calc()`. `--spacing-1\.5` is the name Tailwind gives
   the `1.5` step.
 - `container.3xl` is the column the site's pages are set in; `breakpoint.md` is where they widen.
+  `breakpoint.sm` isn't in the site designs: Console's components use it (shadcn's alert dialog, the
+  sidebar's rail, `repeated-rows`).
+- `tailwind.js` default-exports a plain plugin object, `{ handler() {}, config: { theme: { extend: {
+  screens } } } }`, with each `breakpoint` token under its name, so the package depends on nothing
+  from Tailwind. Tailwind writes `sm:` and `md:` from its theme when it compiles and reads neither a
+  variable nor `@custom-media` there: `@tailwindcss/vite` and `@tailwindcss/postcss` resolve
+  `@custom-media` only in a production build. The plugin sets them in the dev server and the tests
+  as in a build, `max-*:` included, and a breakpoint added here reaches every app that takes it.
 - `border-width.default` is the width of a plain border: the width Tailwind's `border` and `divide`
   take when its theme sets no `--default-border-width`, as its default theme doesn't.
 - The TypeScript module exports `borderWidth`, `breakpoint`, `color`, `container`, `font`,
@@ -94,6 +104,7 @@ tokens' values are the ones Tailwind would give.
 | Where | How |
 |---|---|
 | A web app | `@import "@cantilevr/lume-tokens/tokens.css";` before its own Tailwind theme, which maps the variables as shadcn's `index.css` does |
+| A web app's breakpoints, with Tailwind | `@plugin "@cantilevr/lume-tokens/tailwind";` in its CSS, after `@import "tailwindcss";` |
 | The emails | `import { color } from "@cantilevr/lume-tokens"`, in `lume-api/emails/` |
 
 ## Versions
