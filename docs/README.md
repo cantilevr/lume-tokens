@@ -7,6 +7,7 @@ Each app owns its components and builds them on these values; branding changes t
 
 | Part | Choice |
 |---|---|
+| Runtime | Node 26, `26.x` in `package.json`'s `engines`, which CI and the release read through setup-node's `node-version-file` |
 | Tool | Style Dictionary 4 |
 | Source | `tokens/*.json`, in the W3C design tokens format: colours in hex, sizes in rem (the border width in px, a 1px hairline as in Tailwind's theme), and Tailwind's own forms for line heights (ratios) and letter spacing (em), which those tokens carry without a `$type`, since the format's types don't allow them |
 | CSS names | Each token's `$extensions["com.cantilevr.css"]`: its `name`, a `selector` when it isn't set on `:root`, `"media": true` to also declare it as `@custom-media <name> (min-width: <value>)`, since a media query can't read a variable, and a `query` to also set it on `:root` under `@media <query>`. The touch height is its own token, `size.control-touch`, on `--control-height` under `[data-pointer="touch"]` and under `@media (pointer: coarse)` |
