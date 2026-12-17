@@ -15,7 +15,8 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind": "./dist/tailwind.js"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

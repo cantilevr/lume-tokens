@@ -1,7 +1,7 @@
 {
   "spacing": {
     "1": {
-      "$value": "4px",
+      "$value": "0.25rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -10,7 +10,7 @@
       }
     },
     "2": {
-      "$value": "8px",
+      "$value": "0.5rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -19,7 +19,7 @@
       }
     },
     "3": {
-      "$value": "12px",
+      "$value": "0.75rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -28,7 +28,7 @@
       }
     },
     "4": {
-      "$value": "16px",
+      "$value": "1rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -37,7 +37,7 @@
       }
     },
     "5": {
-      "$value": "20px",
+      "$value": "1.25rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -46,7 +46,7 @@
       }
     },
     "6": {
-      "$value": "24px",
+      "$value": "1.5rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -55,7 +55,7 @@
       }
     },
     "8": {
-      "$value": "32px",
+      "$value": "2rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -64,7 +64,7 @@
       }
     },
     "10": {
-      "$value": "40px",
+      "$value": "2.5rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -73,7 +73,7 @@
       }
     },
     "base": {
-      "$value": "4px",
+      "$value": "0.25rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
@@ -82,7 +82,7 @@
       }
     },
     "1.5": {
-      "$value": "6px",
+      "$value": "0.375rem",
       "$type": "dimension",
       "$extensions": {
         "com.cantilevr.css": {
