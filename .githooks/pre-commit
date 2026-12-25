@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+# By default pnpm installs stale dependencies before a script, which can rewrite pnpm-lock.yaml.
+export pnpm_config_verify_deps_before_run=error
+pnpm format:check
+pnpm lint
+pnpm typecheck

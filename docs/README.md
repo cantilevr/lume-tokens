@@ -125,6 +125,9 @@ or renamed is `major`; one added, or a value changed on purpose, is `minor`; a w
 | `release.yml` | A pull request merged into any base but `main`; or run by hand with an integration branch and a bump | Publishes the build at the next version and creates its GitHub release, which tags the merge commit, or the branch's head when run by hand |
 | `commitlint.yml`, `renovate-config.yml`, `report-task-status.yml` | Pull requests | Commit rules, Renovate's config, the task's status (doc-6, doc-7) |
 
+- `.githooks/pre-commit` runs `check.yml`'s format check, lint and type check before every commit, on the
+  whole working tree. It refuses the commit when one fails or when the installed dependencies are out
+  of date, and never changes a file.
 - `scripts/version.sh` computes the version from the label and the latest release: the first release is
   0.1.0, then the label's bump; `no-release` releases nothing. The version is set only in the published
   package, never committed.
